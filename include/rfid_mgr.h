@@ -61,6 +61,11 @@ bool initRFID()
         }
 
 bool readCard(CardInfo& card) {
+    if ((mfrc522.PCD_ReadRegister(MFRC522::TxControlReg) & 0x03) != 0x03) {
+        mfrc522.PCD_Init();
+        mfrc522.PCD_SetAntennaGain(MFRC522::RxGain_max);
+    }
+
     byte atqa[2];
     byte atqaSize = sizeof(atqa);
 
