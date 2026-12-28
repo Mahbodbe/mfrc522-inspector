@@ -1,0 +1,169 @@
+{
+  "exportedAt": "2026-12-28T18:18:05.638Z",
+  "card": {
+    "hasCard": true,
+    "scanCount": 1,
+    "ageMs": 5131,
+    "uid": "FABB8604",
+    "sak": "0x08",
+    "atqa": "04 00",
+    "type": "MIFARE 1KB",
+    "hasDump": true
+  },
+  "dump": {
+    "hasDump": true,
+    "uid": "FABB8604",
+    "scanCount": 1,
+    "sectorCount": 16,
+    "sectors": [
+      {
+        "sector": 0,
+        "unlocked": true,
+        "keyType": "A",
+        "key": "FF FF FF FF FF FF",
+        "blocks": [
+          {
+            "addr": 0,
+            "ok": true,
+            "hex": "FA BB 86 04 C3 08 04 00 62 63 64 65 66 67 68 69",
+            "ascii": "........bcdefghi"
+          },
+          {
+            "addr": 1,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+            "ascii": "................"
+          },
+          {
+            "addr": 2,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+            "ascii": "................"
+          },
+          {
+            "addr": 3,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 FF 07 80 69 FF FF FF FF FF FF",
+            "ascii": ".........i......"
+          }
+        ]
+      },
+      {
+        "sector": 1,
+        "unlocked": true,
+        "keyType": "A",
+        "key": "FF FF FF FF FF FF",
+        "blocks": [
+          {
+            "addr": 4,
+            "ok": true,
+            "hex": "4D 61 68 62 6F 64 44 6F 6F 72 31 34 30 35 00 00",
+            "ascii": "MahbodDoor1405.."
+          },
+          {
+            "addr": 5,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+            "ascii": "................"
+          },
+          {
+            "addr": 6,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+            "ascii": "................"
+          },
+          {
+            "addr": 7,
+            "ok": true,
+            "hex": "00 00 00 00 00 00 FF 07 80 69 FF FF FF FF FF FF",
+            "ascii": ".........i......"
+          }
+        ]
+      },
+      {
+        "sector": 2,
+        "unlocked": true,
+        "keyType": "A",
+        "key": "FF FF FF FF FF FF",
+        "blocks": [
+          {
+            "addr": 8,
+            "ok": false,
+            "hex": "",
+            "ascii": ""
+          },
+          {
+            "addr": 9,
+            "ok": false,
+            "hex": "",
+            "ascii": ""
+          },
+          {
+            "addr": 10,
+            "ok": false,
+            "hex": "",
+            "ascii": ""
+          },
+          {
+            "addr": 11,
+            "ok": false,
+            "hex": "",
+            "ascii": ""
+          }
+        ]
+      },
+      {
+        "sector": 3,
+        "unlocked": false
+      },
+      {
+        "sector": 4,
+        "unlocked": false
+      },
+      {
+        "sector": 5,
+        "unlocked": false
+      },
+      {
+        "sector": 6,
+        "unlocked": false
+      },
+      {
+        "sector": 7,
+        "unlocked": false
+      },
+      {
+        "sector": 8,
+        "unlocked": false
+      },
+      {
+        "sector": 9,
+        "unlocked": false
+      },
+      {
+        "sector": 10,
+        "unlocked": false
+      },
+      {
+        "sector": 11,
+        "unlocked": false
+      },
+      {
+        "sector": 12,
+        "unlocked": false
+      },
+      {
+        "sector": 13,
+        "unlocked": false
+      },
+      {
+        "sector": 14,
+        "unlocked": false
+      },
+      {
+        "sector": 15,
+        "unlocked": false
+      }
+    ]
+  }
+}

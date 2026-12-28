@@ -5,6 +5,7 @@
 #include <ArduinoJson.h>
 #include "rfid_mgr.h"
 #include "web_auth.h"
+#include "web_ui.h"
 
 constexpr const char* WEB_STA_SSID = SSID;
 constexpr const char* WEB_STA_PASSWORD = PASSWORD;
@@ -41,7 +42,7 @@ String bytesToHex(const byte* bytes, size_t length) {
 void initWebServer(bool rfidOk, InspectorState& state) {
     WiFi.mode(WIFI_STA);
     WiFi.begin(WEB_STA_SSID, WEB_STA_PASSWORD);
-    WiFi.setTxPower(WIFI_POWER_8_5dBm);
+    WiFi.setTxPower(WIFI_POWER_5dBm);
 
     Serial.print(F("Connecting to WiFi "));
     Serial.print(WEB_STA_SSID);
@@ -59,7 +60,7 @@ void initWebServer(bool rfidOk, InspectorState& state) {
         ip = WiFi.localIP();
         Serial.print(F("WiFi connected (STA)! Open: http://"));
         Serial.print(ip);
-        Serial.println(F("/api/status"));
+        Serial.println(F("/"));
     } else {
         webIsStaMode = false;
         Serial.println(F("STA failed, falling back to SoftAP..."));
@@ -68,14 +69,18 @@ void initWebServer(bool rfidOk, InspectorState& state) {
             Serial.println(F("Failed to start WiFi SoftAP"));
             return;
         }
-        WiFi.setTxPower(WIFI_POWER_8_5dBm);
+        WiFi.setTxPower(WIFI_POWER_5dBm);
         ip = WiFi.softAPIP();
         Serial.print(F("SoftAP ready! SSID: "));
         Serial.print(WEB_FALLBACK_AP_SSID);
         Serial.print(F(" | Open: http://"));
         Serial.print(ip);
-        Serial.println(F("/api/status"));
+        Serial.println(F("/"));
     }
+
+    server.on("/", HTTP_GET, []() {
+        server.send_P(200, "text/html; charset=utf-8", INDEX_HTML);
+    });
 
     server.on("/api/status", HTTP_GET, [rfidOk, ip]() {
         String response = "{\"rfidReady\":";
